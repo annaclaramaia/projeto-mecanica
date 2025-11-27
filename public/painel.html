@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel de Serviços</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1>Painel Mecânica</h1>
+        <button onclick="logout()">Sair</button>
+    </div>
+
+    <div class="container">
+        <div id="adminArea" style="display:none; border-bottom: 1px solid #ccc; margin-bottom: 20px; padding-bottom: 10px;">
+            <h3>Gerenciar Serviços</h3>
+            <input type="hidden" id="servicoId">
+            <input type="text" id="nome" placeholder="Nome do Serviço">
+            <input type="text" id="descricao" placeholder="Descrição">
+            <input type="number" id="preco" placeholder="Preço" step="0.01">
+            <button onclick="salvarServico()">Salvar</button>
+            <button onclick="limparForm()" style="background-color: #777;">Cancelar</button>
+        </div>
+
+        <h3>Lista de Serviços</h3>
+        <ul id="listaServicos"></ul>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Carregar ao iniciar
+        window.onload = () => {
+            verificarAuth();
+            listarServicos();
+            
+            // Mostrar painel de admin se for admin
+            if (localStorage.getItem('isAdmin') === 'true') {
+                document.getElementById('adminArea').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>
